@@ -102,9 +102,11 @@ video {display: none;}
     width: 100%;
     height: 100%;
     background:#000;
-	
+	font-family: 'Roboto', sans-serif;
+	font-size: 30px;
+	color: #FFF;
 }
-#startbutton
+#startbutton, #startTitle
 {
 	border:none;
 	position:relative;
@@ -112,9 +114,5 @@ video {display: none;}
 	width:100%;
 	margin:auto;
 	text-align: center;
-	font-family: 'Roboto', sans-serif;
-	font-size: 30px;
-	color: #FFF;
-	background-color: #000;
 	top: 150px;
 }
