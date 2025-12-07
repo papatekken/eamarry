@@ -13,7 +13,6 @@
 </audio>
 <section class="header">
 	<video src="" id="videoBG"  class='video-background' preload  muted play-inline ></video>
-	<!--img src="demo-logo.png" class="logo"-->
 	<div class="clockbox">
 		<hr>
 		<h1>Married for </h1>
@@ -22,8 +21,8 @@
 	</div>
 </section>
 <div id="dimScreen" onclick="start();">
-<label id="startTitle">Since 2013/12/07</label>
-<button id="startButton">| Click to view |</button></div>
+<button class="startElement">Since 7th December 2013<BR><BR>| Click to start |</button>
+</div>
 </body>
 <script src="code.js"></script>
 

@@ -102,12 +102,15 @@ video {display: none;}
     width: 100%;
     height: 100%;
     background:#000;
+
+}
+
+.startElement
+{
 	font-family: 'Roboto', sans-serif;
 	font-size: 30px;
-	color: #FFF;
-}
-#startbutton, #startTitle
-{
+	color: #FFF;	
+	background:#000;
 	border:none;
 	position:relative;
 	height:60%;

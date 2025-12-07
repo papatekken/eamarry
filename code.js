@@ -1,33 +1,32 @@
-var weddingYear = 2013;
-var weddingMonth = 12;
-var weddingDay = 7;
+const weddingYear = 2013;
+const weddingMonth = 12;
+const weddingDay = 7;
 
 
 function showTime() 
 {
-var dt1 = new Date();
-var dt2	= new Date(weddingYear +"-" +weddingMonth +"-" +weddingDay);
+	var dt1 = new Date();
+	var dt2	= new Date(weddingYear +"-" +weddingMonth +"-" +weddingDay);
 
-var diff_date =  dt1 - dt2;
+	var diff_date =  dt1 - dt2;
 
-var num_year = Math.floor(diff_date/31536000000);
-var num_month = Math.floor((diff_date % 31536000000)/2628000000);
-var num_day = Math.floor(((diff_date % 31536000000) % 2628000000)/86400000) - leapYearCount(weddingYear, weddingMonth, weddingDay);
-var num_hour = Math.floor((((diff_date % 31536000000) % 2628000000) %86400000)/3600000);
-var num_min = Math.floor(((((diff_date % 31536000000) % 2628000000) %86400000)%3600000) /60000);
-var num_sec = Math.floor((((((diff_date % 31536000000) % 2628000000) %86400000) %3600000) %60000)/1000);
+	var num_year = Math.floor(diff_date/31536000000);
+	var num_month = Math.floor((diff_date % 31536000000)/2628000000);
+	var num_day = Math.floor(((diff_date % 31536000000) % 2628000000)/86400000) - leapYearCount(weddingYear, weddingMonth, weddingDay);
+	var num_hour = Math.floor((((diff_date % 31536000000) % 2628000000) %86400000)/3600000);
+	var num_min = Math.floor(((((diff_date % 31536000000) % 2628000000) %86400000)%3600000) /60000);
+	var num_sec = Math.floor((((((diff_date % 31536000000) % 2628000000) %86400000) %3600000) %60000)/1000);
 
     num_hour = (num_hour < 10) ? " " + num_hour : num_hour;
     num_min = (num_min < 10) ? " " + num_min : num_min;
     num_sec = ( num_sec < 10) ? " " + num_sec : num_sec;  
 	
-var dategap = num_year + ' years ' + num_month + '  months ' + num_day + ' days ' + num_hour + ' hours '  + num_min + ' minutes ' + num_sec + ' seconds ' ;
+	var dategap = num_year + ' years ' + num_month + '  months ' + num_day + ' days ' + num_hour + ' hours '  + num_min + ' minutes ' + num_sec + ' seconds ' ;
 
     document.getElementById("MyClock").innerText = dategap;
     document.getElementById("MyClock").textContent = dategap;
     
     setTimeout(showTime, 1000);
-    
 }
 
 function leapYearCount(y,m,d){
@@ -60,38 +59,43 @@ function leapYearCount(y,m,d){
     return leapYearCount;
 }
 
+const videoElement = document.getElementById('videoBG');
+videoElement.addEventListener('ended', playRandomVideo);
+
 function start()
 {
-
+	const bgmusic =  document.getElementById('playAudio');
 	bgmusic.play();
 	videoElement.style.display = "block";
 	const startlayer = document.getElementById("dimScreen");
 	startlayer.style.display = "none";
 
-	playRandomVideo();
-
+    playRandomVideo();
 }
 
 
-const bgmusic = document.getElementById("playAudio");
-const videoElement = document.getElementById('videoBG');
-// When the current video ends, play another random video
-videoElement.addEventListener('ended', playRandomVideo);	
+	
 
-// Add your MP4 files here
 const videos = [
-  'video/video1.mp4',
-  'video/video2.mp4',
-  'video/video3.mp4',
-  'video/video4.mp4',
-  'video/video5.mp4'
+	'video/video1.mp4',
+	'video/video2.mp4',
+	'video/video3.mp4',
+	'video/video4.mp4',
+	'video/video5.mp4'
 ];
 
-// Function to pick a random video
+const preloadedVideos = videos.map(src => {
+	const vid = document.createElement('video');
+	vid.src = src;
+	vid.preload = 'auto';
+	return vid;
+});
+
 function playRandomVideo() {
-  const randomIndex = Math.floor(Math.random() * videos.length);
-  videoElement.src = videos[randomIndex];
-  videoElement.play();
+	const randomIndex = Math.floor(Math.random() * videos.length);
+	const nextVideo = preloadedVideos[randomIndex];
+	videoElement.src = nextVideo.src;
+	videoElement.play();
 }
 
 showTime();
