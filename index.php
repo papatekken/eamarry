@@ -8,16 +8,11 @@
 </head>
 <body>
 
-<audio  loop  id="playAudio">
+<audio loop id="playAudio">
     <source src="music/music.mp3"  type="audio/mp3">
 </audio>
-	<section class="header">
-	<video src="" id="video0"  class='video-background' preload  muted play-inline ></video>
-	<video src="" id="video1"  class='video-background' preload  muted play-inline></video>
-	<video src="" id="video2"  class='video-background' preload  muted play-inline></video>
-	<video src="" id="video3"  class='video-background' preload  muted play-inline></video>
-	<video src="" id="video4"  class='video-background' preload  muted play-inline></video>
-	<!--img src="demo-logo.png" class="logo"-->
+<section class="header">
+	<video src="" id="videoBG"  class='video-background' preload  muted play-inline ></video>
 	<div class="clockbox">
 		<hr>
 		<h1>Married for </h1>
@@ -25,7 +20,9 @@
 		<hr>
 	</div>
 </section>
-<div id="dimScreen" onclick="start();"><button id="startButton">| Click to view |</button></div>
+<div id="dimScreen" onclick="start();">
+<button class="startElement">Since 7th December 2013<BR><BR>| Click to start |</button>
+</div>
 </body>
 <script src="code.js"></script>
 
